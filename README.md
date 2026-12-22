@@ -1,5 +1,11 @@
 # 🐍 NEON SNAKE: ARCADE EDITION
-A high-fidelity, cyberpunk-themed Snake game built with vanilla JavaScript. > Designed for a premium arcade experience with neon aesthetics, dynamic sound effects, and a built-in skin shop.
+A high-fidelity, cyberpunk-themed Snake game built with vanilla JavaScript.
+
+> Designed for a premium arcade experience with neon aesthetics, dynamic sound effects, and a built-in skin shop.
+
+## 🌐 Live Demo
+
+👉 **[Play Neon Snake Live](https://s4meterturk.github.io/neonsnake/)**
 
 # ✨ KEY FEATURES
 Cyberpunk Visuals: Smooth neon glow effects and high-contrast UI designed for large screens.
