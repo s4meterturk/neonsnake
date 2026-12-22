@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neon Snake | Global Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
@@ -63,19 +64,21 @@
             position: relative;
             border: 6px solid #334155;
             border-radius: 24px;
-            box-shadow: 0 0 60px rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 60px rgba(148, 163, 184, 0.18);
+            transition: box-shadow 0.3s;
         }
 
-        canvas { 
-            display: block; 
-            background: #000; 
-            width: 700px; 
-            height: 700px; 
+        canvas {
+            display: block;
+            background: #000;
+            width: 700px;
+            height: 700px;
+            border-radius: 18px;
         }
 
         .d-pad { display: grid; grid-template-areas: ". up ." "left down right"; gap: 10px; }
-        .ctrl-btn { 
-            width: 65px; height: 65px; background: #1e293b; border: 2px solid #334155; 
+        .ctrl-btn {
+            width: 65px; height: 65px; background: #1e293b; border: 2px solid #334155;
             border-radius: 15px; color: white; font-size: 24px; cursor: pointer;
             transition: 0.2s;
         }
@@ -87,20 +90,135 @@
             backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
             z-index: 100; border-radius: 18px; text-align: center;
         }
-        .hidden { display: none; }
+        .shop-overlay {
+            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86);
+            backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
+            z-index: 200; text-align: center;
+        }
+        .hidden { display: none !important; }
 
         button.action-btn {
             background: var(--primary); color: white; border: none; padding: 15px 30px;
-            border-radius: 12px; font-weight: bold; font-family: 'Orbitron'; cursor: pointer;
-            margin-top: 20px; transition: 0.3s;
+            border-radius: 12px; font-weight: bold; font-family: 'Orbitron', sans-serif; cursor: pointer;
+            margin-top: 20px; transition: 0.25s;
         }
         button.action-btn:hover { box-shadow: 0 0 20px var(--primary); transform: translateY(-3px); }
+
+        /* SKIN SHOP */
+        .shop-card {
+            background: #0f172a;
+            padding: 34px 32px;
+            border-radius: 26px;
+            border: 2px solid #334155;
+            width: 560px;
+            max-width: 92vw;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+        }
+        .shop-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+        .shop-title { margin: 0; font-size: 22px; letter-spacing: 2px; }
+        .shop-wallet {
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            color: #facc15;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .skin-item {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 16px;
+            padding: 16px 10px 14px;
+            cursor: pointer;
+            transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s, background 0.18s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+        }
+        .skin-item:hover {
+            transform: translateY(-3px);
+            border-color: #64748b;
+            background: #243247;
+        }
+        .skin-item.equipped {
+            border-color: #10b981;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.12);
+        }
+        .skin-item.locked {
+            opacity: 0.78;
+        }
+        .skin-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .skin-name {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .skin-badge {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .skin-badge.equipped {
+            background: #10b981;
+            color: #020617;
+        }
+        .skin-badge.select {
+            background: #334155;
+            color: #f8fafc;
+        }
+        .skin-badge.price {
+            background: rgba(250, 204, 21, 0.16);
+            color: #facc15;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+        }
+        .skin-badge.cant-afford {
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+        .shop-msg {
+            min-height: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+        .shop-msg.error { color: #fb7185; }
+        .shop-msg.success { color: #34d399; }
+
+        @media (max-width: 560px) {
+            .shop-grid { grid-template-columns: repeat(2, 1fr); }
+        }
     </style>
 </head>
 <body>
 
     <div class="game-container-horizontal">
-        
+
         <aside class="side-panel-left">
             <h3 style="font-size: 14px; color: var(--primary); margin-bottom: 10px;">CONTROLS</h3>
             <div class="d-pad">
@@ -109,22 +227,22 @@
                 <button class="ctrl-btn down" id="down">↓</button>
                 <button class="ctrl-btn right" id="right">→</button>
             </div>
-            <button id="muteBtn" onclick="game.toggleAudio()" 
-                    style="background: #0f172a; border: 1px solid #334155; color: var(--primary); 
-                           padding: 8px 15px; border-radius: 10px; margin-top: 20px; 
+            <button id="muteBtn" onclick="game.toggleAudio()"
+                    style="background: #0f172a; border: 1px solid #334155; color: var(--primary);
+                           padding: 8px 15px; border-radius: 10px; margin-top: 20px;
                            cursor: pointer; font-family: 'Orbitron'; font-size: 10px; width: 140px;">
                 AUDIO: ON 🔊
             </button>
         </aside>
 
-        <div class="canvas-wrapper">
+        <div class="canvas-wrapper" id="canvasWrapper">
             <canvas id="gameCanvas"></canvas>
             <div id="overlay" class="overlay">
                 <div>
                     <h1 id="overlayTitle" style="color:var(--primary); font-size: 48px; margin-bottom: 10px;">NEON SNAKE</h1>
                     <p id="overlaySub">ARCADE EDITION</p>
                     <button class="action-btn" onclick="game.startGame()">START GAME</button>
-                    <button class="action-btn" style="background:#8b5cf6;" onclick="document.getElementById('shopModal').classList.remove('hidden')">SKIN SHOP</button>
+                    <button class="action-btn" style="background:#8b5cf6; margin-left: 8px;" onclick="game.openShop()">SKIN SHOP</button>
                 </div>
             </div>
         </div>
@@ -146,40 +264,33 @@
 
     </div>
 
-    <div id="shopModal" class="overlay hidden">
-        <div style="background: #1e293b; padding: 40px; border-radius: 30px; border: 2px solid var(--primary); width: 500px;">
-            <h2 style="margin-bottom: 20px;">SKIN SHOP</h2>
-            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 30px;">
-                <div onclick="game.buySkin('default', 0)" style="cursor:pointer;">
-                    <div style="width:50px; height:50px; background:#10b981; border-radius:10px; margin:auto;"></div>
-                    <p style="font-size:10px; margin-top:5px;">CLASSIC</p>
-                </div>
-                <div onclick="game.buySkin('neon', 500)" style="cursor:pointer;">
-                    <div style="width:50px; height:50px; background:#00f2ff; border-radius:10px; box-shadow:0 0 10px #00f2ff; margin:auto;"></div>
-                    <p style="font-size:10px; margin-top:5px;">NEON</p>
-                </div>
-                <div onclick="game.buySkin('lava', 1000)" style="cursor:pointer;">
-                    <div style="width:50px; height:50px; background:#ff4d00; border-radius:10px; box-shadow:0 0 10px #ff4d00; margin:auto;"></div>
-                    <p style="font-size:10px; margin-top:5px;">LAVA</p>
-                </div>
+    <div id="shopModal" class="shop-overlay hidden" onclick="if(event.target.id==='shopModal')game.closeShop()">
+        <div class="shop-card" onclick="event.stopPropagation()">
+            <div class="shop-header">
+                <h2 class="shop-title">SKIN SHOP</h2>
+                <div class="shop-wallet" id="shopWallet">0 COINS</div>
             </div>
-            <button class="action-btn" style="background:#475569;" onclick="document.getElementById('shopModal').classList.add('hidden')">CLOSE</button>
+            <div class="shop-grid" id="shopGrid"></div>
+            <div class="shop-msg" id="shopMsg">Select a skin or unlock new colors with coins</div>
+            <button class="action-btn" style="background:#475569; margin-top: 10px;" onclick="game.closeShop()">CLOSE</button>
         </div>
     </div>
 
     <script>
-        var solveSimpleChallenge = function() {};
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playSnd(freq, type, dur, vol) {
             if (game && game.isMuted) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + dur);
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
         }
 
         class Shockwave {
@@ -204,16 +315,27 @@
                 this.canvas.width = 700; this.canvas.height = 700;
                 this.tileSize = 35; this.tileCount = 20;
                 this.isMuted = false;
+
                 this.skins = {
-                    default: { color: '#10b981', head: '#059669', glow: true, effect: '#10b981' },
-                    neon: { color: '#00f2ff', head: '#ffffff', glow: true, effect: '#00f2ff' },
-                    lava: { color: '#ff4d00', head: '#ffff00', glow: true, effect: '#ff4d00' }
+                    default: { name: 'GRAY',    price: 0,  color: '#94a3b8', head: '#e2e8f0', glow: true, effect: '#94a3b8' },
+                    emerald: { name: 'EMERALD', price: 20, color: '#10b981', head: '#6ee7b7', glow: true, effect: '#10b981' },
+                    neon:    { name: 'NEON',    price: 40, color: '#00f2ff', head: '#ffffff', glow: true, effect: '#00f2ff' },
+                    lava:    { name: 'LAVA',    price: 60, color: '#ff4d00', head: '#ffff00', glow: true, effect: '#ff4d00' }
                 };
-                this.totalCoins = parseInt(localStorage.getItem('snakeCoins')) || 0;
-                this.unlockedSkins = JSON.parse(localStorage.getItem('unlockedSkins')) || ['default'];
-                this.currentSkin = localStorage.getItem('selectedSkin') || 'default';
-                this.highScore = localStorage.getItem('snakeHighScore') || 0;
-                this.effects = []; this.isGameOver = true; this.canDir = true;
+
+                this.totalCoins = parseInt(localStorage.getItem('snakeCoins'), 10) || 0;
+                let savedUnlocked = null;
+                try { savedUnlocked = JSON.parse(localStorage.getItem('unlockedSkins')); } catch (e) {}
+                this.unlockedSkins = Array.isArray(savedUnlocked) ? savedUnlocked : ['default'];
+                if (!this.unlockedSkins.includes('default')) this.unlockedSkins.unshift('default');
+
+                const savedSkin = localStorage.getItem('selectedSkin') || 'default';
+                this.currentSkin = (this.skins[savedSkin] && this.unlockedSkins.includes(savedSkin)) ? savedSkin : 'default';
+                this.highScore = parseInt(localStorage.getItem('snakeHighScore'), 10) || 0;
+
+                this.effects = [];
+                this.isGameOver = true;
+                this.canDir = true;
                 this.init();
             }
 
@@ -232,11 +354,27 @@
 
             init() {
                 this.reset();
-                document.addEventListener('keydown', (e) => this.handleInput(e));
+                this.applySkinGlow();
+                this.renderShop();
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeShop();
+                        return;
+                    }
+                    this.handleInput(e);
+                });
                 ['up', 'down', 'left', 'right'].forEach(d => {
                     document.getElementById(d).onclick = () => this.setDir(d);
                 });
                 this.gameLoop();
+            }
+
+            applySkinGlow() {
+                const s = this.skins[this.currentSkin] || this.skins.default;
+                const wrapper = document.getElementById('canvasWrapper');
+                if (wrapper) {
+                    wrapper.style.boxShadow = `0 0 60px ${s.color}33`;
+                }
             }
 
             reset() {
@@ -251,29 +389,110 @@
                 document.getElementById('totalCoins').innerText = this.totalCoins;
                 document.getElementById('highScore').innerText = this.highScore;
                 document.getElementById('currentScore').innerText = this.score;
+                const shopWallet = document.getElementById('shopWallet');
+                if (shopWallet) shopWallet.innerText = `${this.totalCoins} COINS`;
+            }
+
+            setShopMessage(text, type = '') {
+                const el = document.getElementById('shopMsg');
+                if (!el) return;
+                el.innerText = text;
+                el.className = 'shop-msg' + (type ? ' ' + type : '');
+            }
+
+            openShop() {
+                this.updateUI();
+                this.renderShop();
+                this.setShopMessage('Select a skin or unlock new colors with coins');
+                document.getElementById('shopModal').classList.remove('hidden');
+            }
+
+            closeShop() {
+                document.getElementById('shopModal').classList.add('hidden');
+            }
+
+            renderShop() {
+                const grid = document.getElementById('shopGrid');
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                Object.entries(this.skins).forEach(([id, skin]) => {
+                    const isUnlocked = this.unlockedSkins.includes(id);
+                    const isEquipped = this.currentSkin === id;
+                    const canAfford = this.totalCoins >= skin.price;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'skin-item' + (isEquipped ? ' equipped' : '') + (!isUnlocked ? ' locked' : '');
+                    btn.onclick = () => this.buySkin(id, skin.price);
+
+                    const swatch = document.createElement('div');
+                    swatch.className = 'skin-swatch';
+                    swatch.style.background = `linear-gradient(135deg, ${skin.head}, ${skin.color})`;
+                    swatch.style.boxShadow = `0 0 14px ${skin.color}88`;
+
+                    const name = document.createElement('div');
+                    name.className = 'skin-name';
+                    name.innerText = skin.name;
+
+                    const badge = document.createElement('div');
+                    if (isEquipped) {
+                        badge.className = 'skin-badge equipped';
+                        badge.innerText = 'EQUIPPED';
+                    } else if (isUnlocked) {
+                        badge.className = 'skin-badge select';
+                        badge.innerText = 'SELECT';
+                    } else {
+                        badge.className = 'skin-badge ' + (canAfford ? 'price' : 'cant-afford');
+                        badge.innerText = `${skin.price} COINS`;
+                    }
+
+                    btn.appendChild(swatch);
+                    btn.appendChild(name);
+                    btn.appendChild(badge);
+                    grid.appendChild(btn);
+                });
             }
 
             buySkin(id, price) {
+                const skin = this.skins[id];
+                if (!skin) return;
+                const cost = typeof price === 'number' ? price : skin.price;
+
                 if (this.unlockedSkins.includes(id)) {
                     this.currentSkin = id;
                     localStorage.setItem('selectedSkin', id);
-                    document.getElementById('shopModal').classList.add('hidden');
+                    this.applySkinGlow();
+                    this.renderShop();
+                    this.draw();
+                    playSnd(660, 'sine', 0.08, 0.06);
+                    this.setShopMessage(`${skin.name} skin equipped!`, 'success');
                     return;
                 }
-                if (this.totalCoins >= price) {
-                    this.totalCoins -= price;
+
+                if (this.totalCoins >= cost) {
+                    this.totalCoins -= cost;
                     this.unlockedSkins.push(id);
                     this.currentSkin = id;
                     localStorage.setItem('snakeCoins', this.totalCoins);
                     localStorage.setItem('unlockedSkins', JSON.stringify(this.unlockedSkins));
                     localStorage.setItem('selectedSkin', id);
                     this.updateUI();
-                    document.getElementById('shopModal').classList.add('hidden');
+                    this.applySkinGlow();
+                    this.renderShop();
+                    this.draw();
+                    playSnd(880, 'triangle', 0.15, 0.09);
+                    this.setShopMessage(`${skin.name} unlocked & equipped!`, 'success');
+                } else {
+                    const needed = cost - this.totalCoins;
+                    playSnd(180, 'sawtooth', 0.14, 0.08);
+                    this.setShopMessage(`Need ${needed} more coins to unlock ${skin.name}!`, 'error');
                 }
             }
 
             startGame() {
                 if (audioCtx.state === 'suspended') audioCtx.resume();
+                this.closeShop();
                 this.reset();
                 this.isGameOver = false;
                 this.spawnFood();
@@ -281,8 +500,12 @@
             }
 
             handleInput(e) {
+                const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
                 const keys = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
-                if(keys[e.key]) this.setDir(keys[e.key]);
+                if (keys[k]) {
+                    e.preventDefault();
+                    this.setDir(keys[k]);
+                }
             }
 
             setDir(dir) {
@@ -326,12 +549,12 @@
                     this.score += 10; this.totalCoins += 5;
                     this.updateUI();
                     playSnd(880, 'square', 0.1, 0.1);
-                    const s = this.skins[this.currentSkin];
+                    const s = this.skins[this.currentSkin] || this.skins.default;
                     this.effects.push(new Shockwave(head.x*35+17, head.y*35+17, s.effect));
                     this.spawnFood();
                     localStorage.setItem('snakeCoins', this.totalCoins);
                 } else { this.snake.pop(); }
-                
+
                 this.effects.forEach(e => e.update());
                 this.effects = this.effects.filter(e => e.alpha > 0);
             }
@@ -345,7 +568,7 @@
                     this.ctx.beginPath(); this.ctx.moveTo(0, i*35); this.ctx.lineTo(700, i*35); this.ctx.stroke();
                 }
                 this.effects.forEach(e => e.draw(this.ctx));
-                const s = this.skins[this.currentSkin];
+                const s = this.skins[this.currentSkin] || this.skins.default;
                 this.snake.forEach((p, i) => {
                     this.ctx.fillStyle = i === 0 ? s.head : s.color;
                     if(s.glow) { this.ctx.shadowBlur = 15; this.ctx.shadowColor = s.color; }
